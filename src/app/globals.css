@@ -3,21 +3,105 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eff6ff;
+  --foreground: #172554;
+  --glow-blue: rgba(59, 130, 246, 0.4);
+  --glow-cyan: rgba(103, 232, 249, 0.4);
+  --glow-indigo: rgba(99, 102, 241, 0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Animated mesh gradient background - Electric Blue */
+.mesh-gradient {
+  background: #b0efff;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.mesh-gradient::before,
+.mesh-gradient::after,
+.mesh-gradient .mesh-blob {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.mesh-gradient .mesh-blob-1 {
+  width: 60vmax;
+  height: 60vmax;
+  background: rgba(96, 165, 250, 0.4);
+  top: -20%;
+  left: -10%;
+  animation: mesh-move-1 15s ease-in-out infinite;
+}
+
+.mesh-gradient .mesh-blob-2 {
+  width: 50vmax;
+  height: 50vmax;
+  background: rgba(103, 232, 249, 0.35);
+  top: 40%;
+  right: -15%;
+  animation: mesh-move-2 18s ease-in-out infinite;
+}
+
+.mesh-gradient .mesh-blob-3 {
+  width: 45vmax;
+  height: 45vmax;
+  background: rgba(99, 102, 241, 0.35);
+  bottom: -10%;
+  left: 30%;
+  animation: mesh-move-3 14s ease-in-out infinite;
+}
+
+@keyframes mesh-move-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(5%, -5%) scale(1.05); }
+  66% { transform: translate(-3%, 3%) scale(0.98); }
+}
+
+@keyframes mesh-move-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8%, 5%) scale(1.08); }
+}
+
+@keyframes mesh-move-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -8%) scale(1.06); }
+}
+
+/* Glass card base - Electric Blue */
+.glass-card {
+  @apply bg-white/40 backdrop-blur-xl border border-blue-200/50;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 40px -10px var(--glow-blue),
+    0 0 80px -20px var(--glow-indigo);
+}
+
+.glass-card-hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 60px -10px var(--glow-blue),
+    0 0 100px -15px var(--glow-cyan),
+    0 0 120px -20px var(--glow-indigo);
+}
+
+/* Gradient text - Blue to Cyan */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400;
 }
 
 @layer utilities {
