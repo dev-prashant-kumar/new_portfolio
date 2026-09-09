@@ -117,7 +117,6 @@ export function Projects() {
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-
         {/* ================= HEADING ================= */}
 
         <motion.h2
@@ -169,61 +168,43 @@ export function Projects() {
                 ease: "easeOut",
               }}
               className={`
-                glass-card
-                rounded-2xl
-                overflow-hidden
-                flex
-                flex-col
-                group
-                cursor-default
-                h-fit
-                self-start
+    glass-card
+    rounded-2xl
+    overflow-hidden
+    flex
+    flex-col
+    group
+    cursor-default
+    h-fit
+    self-start
 
-                ${
-                  project.size === "large"
-                    ? "md:col-span-2"
-                    : ""
-                }
+    ${project.size === "large" ? "md:col-span-2" : ""}
 
-                ${
-                  project.size === "medium"
-                    ? "md:col-span-1 lg:col-span-1"
-                    : ""
-                }
-
-                ${
-                  project.size === "small"
-                    ? "md:col-span-1"
-                    : ""
-                }
-              `}
+    ${project.size === "medium" ? "md:col-span-1 lg:col-span-1" : ""}
+  `}
               style={{
                 boxShadow: `
-                  0 0 40px -10px ${project.glow},
-                  0 0 0 1px rgba(255,255,255,0.5)
-                `,
+      0 0 40px -10px ${project.glow},
+      0 0 0 1px rgba(255,255,255,0.5)
+    `,
               }}
               whileHover={{
                 ...popHover,
-
                 boxShadow: `
-                  0 0 60px -10px ${project.glow},
-                  0 0 90px -15px rgba(99, 102, 241, 0.25),
-                  0 0 0 1px rgba(255,255,255,0.6)
-                `,
+      0 0 60px -10px ${project.glow},
+      0 0 90px -15px rgba(99, 102, 241, 0.25),
+      0 0 0 1px rgba(255,255,255,0.6)
+    `,
               }}
             >
-
               {/* ================= IMAGE ================= */}
 
               <div className="relative w-full overflow-hidden bg-blue-100/50">
-
                 {/* LARGE PROJECT */}
 
                 {project.size === "large" ? (
                   <div className="aspect-video relative overflow-hidden">
                     <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
-
                       <ImageWithFallback
                         src={project.image}
                         alt={project.title}
@@ -231,16 +212,12 @@ export function Projects() {
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
-
                     </div>
                   </div>
-
                 ) : project.portrait ? (
-
                   /* ================= PORTRAIT PROJECT ================= */
 
                   <div className="relative w-full overflow-hidden">
-
                     <ImageWithFallback
                       src={project.image}
                       alt={project.title}
@@ -261,17 +238,12 @@ export function Projects() {
                         25vw
                       "
                     />
-
                   </div>
-
                 ) : (
-
                   /* ================= NORMAL MEDIUM PROJECT ================= */
 
                   <div className="aspect-[4/3] relative overflow-hidden">
-
                     <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
-
                       <ImageWithFallback
                         src={project.image}
                         alt={project.title}
@@ -283,9 +255,7 @@ export function Projects() {
                           25vw
                         "
                       />
-
                     </div>
-
                   </div>
                 )}
               </div>
@@ -293,7 +263,6 @@ export function Projects() {
               {/* ================= CONTENT ================= */}
 
               <div className="p-6 flex flex-col">
-
                 {/* TITLE */}
 
                 <h3
@@ -325,7 +294,6 @@ export function Projects() {
                 {/* TECHNOLOGIES */}
 
                 <div className="flex flex-wrap gap-2 mb-4">
-
                   {project.tech.map((t) => (
                     <span
                       key={t}
@@ -344,7 +312,6 @@ export function Projects() {
                       {t}
                     </span>
                   ))}
-
                 </div>
 
                 {/* PROJECT LINK */}
@@ -365,13 +332,8 @@ export function Projects() {
                   "
                 >
                   View project
-
-                  <ExternalLink
-                    size={14}
-                    className="opacity-70"
-                  />
+                  <ExternalLink size={14} className="opacity-70" />
                 </a>
-
               </div>
             </motion.article>
           ))}
