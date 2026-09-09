@@ -35,7 +35,7 @@ export function Hero() {
         >
           <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden shadow-[0_0_60px_-10px_rgba(59,130,246,0.5),0_0_40px_-15px_rgba(99,102,241,0.4)] border border-blue-200/50 bg-white/30 backdrop-blur-sm">
             <ImageWithFallback
-              src="/images/me.jpg"
+              src="/images/mypic.jpeg"
               alt="Prashant Kumar"
               fill
               className="object-cover"
